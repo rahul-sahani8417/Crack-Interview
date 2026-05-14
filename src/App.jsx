@@ -677,6 +677,7 @@ const App = () => {
         </div>
       </section>
 
+
       {/* 4. Not Just Another Course Section */}
       <section id="why" className="njac-section">
         <div className="njac-wrap">
@@ -732,12 +733,12 @@ const App = () => {
                   desc: "Learn from real-world projects and understand industry expectations.",
                   img: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=700&q=80",
                 },
-                {
-                  title: "Build long-term direction",
-                  icon: <Compass size={31} />,
-                  desc: "Get personalized guidance to plan your career path with confidence.",
-                  img: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700&q=80",
-                },
+                // {
+                //   title: "Build long-term direction",
+                //   icon: <Compass size={31} />,
+                //   desc: "Get personalized guidance to plan your career path with confidence.",
+                //   img: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700&q=80",
+                // },
               ].map((card, i) => (
                 <motion.div
                   key={card.title}
@@ -777,7 +778,7 @@ const App = () => {
               <div className="njac-orbit njac-orbit-1"></div>
               <div className="njac-orbit njac-orbit-2"></div>
               <img
-                src="/course-focus-student.png"
+                src="/enjoy.png"
                 alt="Young student working confidently on a laptop at night"
                 className="njac-hero-img"
               />
@@ -1026,6 +1027,7 @@ const App = () => {
               <br />
               and crack your dream interviews.
             </p>
+            <h1 style={{ fontSize: "40px", fontWeight: "700", color: "#fdb514" }} >Limited Offer For May Month</h1>
           </motion.div>
 
           {/* Cards Grid */}
@@ -1085,9 +1087,9 @@ const App = () => {
                 </li>
               </ul>
               <button className="pr-btn pr-btn-outline">@ ₹499 →</button>
-              <p className="pr-guarantee">
+              {/* <p className="pr-guarantee">
                 <CheckCircle2 size={13} /> 7-Day Money Back Guarantee
-              </p>
+              </p> */}
             </motion.div>
 
             {/* Card 2 — Career Launch Kit (Popular) */}
@@ -1115,7 +1117,7 @@ const App = () => {
                   opacity: "0.8"
                 }}
               >
-                ₹5000
+                ₹3000
               </span>
 
 
@@ -1144,9 +1146,9 @@ const App = () => {
                 </li>
               </ul>
               <button className="pr-btn pr-btn-blue">Get Kit @ ₹999 →</button>
-              <p className="pr-guarantee">
+              {/* <p className="pr-guarantee">
                 <CheckCircle2 size={13} /> 7-Day Money Back Guarantee
-              </p>
+              </p> */}
             </motion.div>
 
             {/* Card 3 — Interview Mastery (Best Value) */}
@@ -1172,7 +1174,7 @@ const App = () => {
                   opacity: "0.8"
                 }}
               >
-                ₹7000
+                ₹5000
               </span>
               <div className="pr-price pr-price-gold">₹1999</div>
               <p className="pr-plan-desc">
@@ -1201,9 +1203,9 @@ const App = () => {
               <button className="pr-btn pr-btn-gold">
                 Master Prep @ ₹1999 →
               </button>
-              <p className="pr-guarantee pr-guarantee-gold">
+              {/* <p className="pr-guarantee pr-guarantee-gold">
                 <CheckCircle2 size={13} /> 7-Day Money Back Guarantee
-              </p>
+              </p> */}
             </motion.div>
 
             {/* Card 4 — Career Accelerator */}
@@ -1258,9 +1260,9 @@ const App = () => {
               <button className="pr-btn pr-btn-green">
                 Apply Now @ ₹6999 →
               </button>
-              <p className="pr-guarantee">
+              {/* <p className="pr-guarantee">
                 <CheckCircle2 size={13} /> 7-Day Money Back Guarantee
-              </p>
+              </p> */}
             </motion.div>
           </div>
 
@@ -1455,7 +1457,7 @@ const App = () => {
       </section>
 
       {/* 9. Why IconsBase Is Different */}
-      <section className="section bg-navy-light">
+      {/* <section className="section bg-navy-light">
         <div className="container">
           <div className="section-header">
             <h2>
@@ -1502,7 +1504,7 @@ const App = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* 11. FAQ Section */}
       <section id="faq" className="section">
