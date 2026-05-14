@@ -82,10 +82,10 @@ const App = () => {
       label: "Pizza priced job ready career bundle",
       eyebrow: "ICONBASE CAREER BUNDLE",
       heading: [
-        { text: " YES, CAN YOU GET" },
+        { text: " YES, YOU CAN GET" },
         { text: "JOB READY", highlight: true },
-        { text: "IN PRICE OF" },
-        { text: "PIZZA?", highlight: true },
+        { text: "AT PRICE OF" },
+        { text: "A PIZZA  🍕?", highlight: true },
       ],
       subheading:
         "Yes, you can get career-ready at just \u20b9499. Learn practical skills, resume building, interview preparation, and AI career tools that help you move faster than random online courses.",
@@ -553,11 +553,13 @@ const App = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="pp-decor">✦</span>
+            <span className="pp-decor" aria-hidden="true">
+              <Star size={18} fill="currentColor" strokeWidth={0} />
+            </span>
             <h2 className="pp-heading">
-              Why Most Students Don't Get
+              <span className="pp-heading-main">Why Most Students Don't Get</span>
               <br />
-              <span className="pp-gold-grad">Interview Calls</span>
+              <span className="pp-heading-accent">Interview Calls</span>
             </h2>
             <p className="pp-sub">
               Most students work hard in college — but nobody teaches them how
@@ -565,57 +567,112 @@ const App = () => {
             </p>
           </motion.div>
 
-          <div className="pp-grid">
-            {[
-              {
-                title: "Weak resumes that get rejected in seconds",
-                img: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=700&q=80",
-              },
-              {
-                title: "No confidence while introducing themselves",
-                img: "https://images.unsplash.com/photo-1543269664-56d93c1b41a6?w=700&q=80",
-              },
-              {
-                title: "Confusion about internships & career direction",
-                img: "https://images.unsplash.com/photo-1493612276216-ee3925520721?w=700&q=80",
-              },
-              {
-                title: "Poor LinkedIn & portfolio presence",
-                img: "https://images.unsplash.com/photo-1611944212129-29977ae1398c?w=700&q=80",
-              },
-              {
-                title: "Lack of guidance from industry professionals",
-                img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80",
-              },
-              {
-                title: "Not using AI tools smartly for career growth",
-                img: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=700&q=80",
-              },
-            ].map((card, i) => (
-              <motion.div
-                key={i}
-                className="pp-card"
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                whileHover={{ y: -6, transition: { duration: 0.2 } }}
-              >
-                <div className="pp-card-text">
-                  <h4 className="pp-card-title">{card.title}</h4>
-                  <div className="pp-card-line"></div>
+          <div className="pp-main">
+            <div className="pp-card-stack">
+              {[
+                {
+                  icon: <FileText size={30} />,
+                  title: "Weak resumes",
+                  desc: "that get rejected in seconds",
+                  img: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=700&q=80",
+                },
+                {
+                  icon: <UserCheck size={31} />,
+                  title: "No confidence",
+                  desc: "while introducing themselves",
+                  img: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=700&q=80",
+                },
+                {
+                  icon: <Compass size={31} />,
+                  title: "Confusion about",
+                  desc: "internships & career direction",
+                  img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700&q=80",
+                },
+                {
+                  icon: <Linkedin size={32} />,
+                  title: "Poor LinkedIn &",
+                  desc: "portfolio presence",
+                  img: "https://images.unsplash.com/photo-1611944212129-29977ae1398c?w=700&q=80",
+                },
+                {
+                  icon: <Users size={32} />,
+                  title: "Lack of guidance",
+                  desc: "from industry professionals",
+                  img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80",
+                },
+                {
+                  icon: <Bot size={32} />,
+                  title: "Not using AI tools",
+                  desc: "smartly for career growth",
+                  img: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=700&q=80",
+                },
+              ].map((card, i) => (
+                <motion.div
+                  key={card.title}
+                  className="pp-card"
+                  initial={{ opacity: 0, y: 34 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ delay: i * 0.08, duration: 0.55, ease: "easeOut" }}
+                  whileHover={{ y: -6, transition: { duration: 0.2 } }}
+                >
+                  <div className="pp-card-text">
+                    <div className="pp-card-icon" aria-hidden="true">
+                      {card.icon}
+                    </div>
+                    <div className="pp-card-copy">
+                      <h4 className="pp-card-title">{card.title}</h4>
+                      <p>{card.desc}</p>
+                      <div className="pp-card-line"></div>
+                    </div>
+                  </div>
+                  <div className="pp-card-img-wrap">
+                    <img
+                      src={card.img}
+                      alt=""
+                      className="pp-card-img"
+                      loading="lazy"
+                    />
+                    <div className="pp-card-overlay"></div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            <motion.div
+              className="pp-visual-shell"
+              initial={{ opacity: 0, y: 42 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.75, ease: "easeOut" }}
+            >
+              <div className="pp-visual-glow"></div>
+              <div className="pp-connector pp-connector-1"></div>
+              <div className="pp-connector pp-connector-2"></div>
+              <div className="pp-connector pp-connector-3"></div>
+              <img
+                src="/interview-rejection-student.png"
+                alt="Indian student stressed at night while checking job applications on a laptop"
+                className="pp-hero-img"
+              />
+              {[
+                { text: "Resume Not Selected", pos: "pp-float-1" },
+                { text: "Application Rejected", pos: "pp-float-2" },
+                { text: "Not a Match For This Role", pos: "pp-float-3" },
+                { text: "We Regret To Inform You...", pos: "pp-float-4" },
+              ].map((item) => (
+                <div className={`pp-reject-card ${item.pos}`} key={item.text}>
+                  <Mail size={16} className="pp-mail-icon" aria-hidden="true" />
+                  <span>{item.text}</span>
+                  <span className="pp-close-icon" aria-hidden="true">
+                    <X size={17} />
+                  </span>
                 </div>
-                <div className="pp-card-img-wrap">
-                  <img
-                    src={card.img}
-                    alt={card.title}
-                    className="pp-card-img"
-                    loading="lazy"
-                  />
-                  <div className="pp-card-overlay"></div>
-                </div>
-              </motion.div>
-            ))}
+              ))}
+              <Mail size={34} className="pp-email pp-email-1" aria-hidden="true" />
+              <Mail size={26} className="pp-email pp-email-2" aria-hidden="true" />
+              <Mail size={30} className="pp-email pp-email-3" aria-hidden="true" />
+            </motion.div>
           </div>
         </div>
       </section>
@@ -642,57 +699,103 @@ const App = () => {
             </p>
           </motion.div>
 
-          <div className="njac-grid">
-            {[
-              {
-                title: "Build professional resumes",
-                icon: <FileText size={22} />,
-                desc: "Create ATS-friendly resumes that get noticed by recruiters.",
-              },
-              {
-                title: "Improve communication",
-                icon: <MessageCircle size={22} />,
-                desc: "Enhance your verbal and written skills to express with clarity.",
-              },
-              {
-                title: "Use AI tools smartly",
-                icon: <Bot size={22} />,
-                desc: "Leverage the best AI tools to save time and boost productivity.",
-              },
-              {
-                title: "Prepare for interviews",
-                icon: <UserCheck size={22} />,
-                desc: "Master technical, HR, and behavioral interviews with real practice.",
-              },
-              {
-                title: "Gain industry exposure",
-                icon: <Users size={22} />,
-                desc: "Learn from real-world projects and understand industry expectations.",
-              },
-              {
-                title: "Build long-term direction",
-                icon: <Compass size={22} />,
-                desc: "Get personalized guidance to plan your career path with confidence.",
-              },
-            ].map((card, i) => (
-              <motion.div
-                key={i}
-                className={`njac-card ${i === 3 ? "njac-card-featured" : ""}`}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                whileHover={{ y: -6, transition: { duration: 0.2 } }}
-              >
-                {i === 3 && <div className="njac-loved">MOST LOVED</div>}
-                <div className="njac-card-body">
-                  <div className="njac-icon">{card.icon}</div>
-                  <span className="njac-card-title">{card.title}</span>
-                  <div className="njac-card-line"></div>
-                  <p className="njac-card-copy">{card.desc}</p>
+          <div className="njac-main">
+            <div className="njac-card-stack">
+              {[
+                {
+                  title: "Build professional resumes",
+                  icon: <FileText size={30} />,
+                  desc: "Create ATS-friendly resumes that get noticed by recruiters.",
+                  img: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=700&q=80",
+                },
+                {
+                  title: "Improve communication",
+                  icon: <MessageCircle size={31} />,
+                  desc: "Enhance your verbal and written skills to express with clarity.",
+                  img: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=700&q=80",
+                },
+                {
+                  title: "Use AI tools smartly",
+                  icon: <Bot size={31} />,
+                  desc: "Leverage the best AI tools to save time and boost productivity.",
+                  img: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=700&q=80",
+                },
+                {
+                  title: "Prepare for interviews",
+                  icon: <UserCheck size={31} />,
+                  desc: "Master technical, HR, and behavioral interviews with real practice.",
+                  img: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=700&q=80",
+                },
+                {
+                  title: "Gain industry exposure",
+                  icon: <Briefcase size={31} />,
+                  desc: "Learn from real-world projects and understand industry expectations.",
+                  img: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=700&q=80",
+                },
+                {
+                  title: "Build long-term direction",
+                  icon: <Compass size={31} />,
+                  desc: "Get personalized guidance to plan your career path with confidence.",
+                  img: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700&q=80",
+                },
+              ].map((card, i) => (
+                <motion.div
+                  key={card.title}
+                  className="njac-card"
+                  initial={{ opacity: 0, y: 34 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ delay: i * 0.08, duration: 0.55, ease: "easeOut" }}
+                  whileHover={{ y: -6, transition: { duration: 0.2 } }}
+                >
+                  <div className="njac-card-body">
+                    <div className="njac-icon" aria-hidden="true">
+                      {card.icon}
+                    </div>
+                    <div className="njac-card-copy-wrap">
+                      <span className="njac-card-title">{card.title}</span>
+                      <p className="njac-card-copy">{card.desc}</p>
+                      <div className="njac-card-line"></div>
+                    </div>
+                  </div>
+                  <div className="njac-img-wrap">
+                    <img src={card.img} alt="" className="njac-img" loading="lazy" />
+                    <div className="njac-img-overlay"></div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            <motion.div
+              className="njac-visual-shell"
+              initial={{ opacity: 0, y: 42 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.75, ease: "easeOut" }}
+            >
+              <div className="njac-visual-glow"></div>
+              <div className="njac-orbit njac-orbit-1"></div>
+              <div className="njac-orbit njac-orbit-2"></div>
+              <img
+                src="/course-focus-student.png"
+                alt="Young student working confidently on a laptop at night"
+                className="njac-hero-img"
+              />
+              {[
+                { text: "Resume Ready", icon: <FileText size={28} />, pos: "njac-label-1" },
+                { text: "Interview Confidence", icon: <UserCheck size={28} />, pos: "njac-label-2" },
+                { text: "AI Skills", icon: <Bot size={28} />, pos: "njac-label-3" },
+                { text: "Career Direction", icon: <Compass size={28} />, pos: "njac-label-4" },
+              ].map((item) => (
+                <div className={`njac-float-label ${item.pos}`} key={item.text}>
+                  <span className="njac-float-icon" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                  <span>{item.text}</span>
+                  <CheckCircle2 size={18} className="njac-check" aria-hidden="true" />
                 </div>
-              </motion.div>
-            ))}
+              ))}
+            </motion.div>
           </div>
         </div>
       </section>
@@ -940,6 +1043,21 @@ const App = () => {
                 <Briefcase size={28} />
               </div>
               <h3 className="pr-plan-name">Interview Starter Kit</h3>
+
+              <span
+                style={{
+                  textAlign: "center",
+                  fontSize: "30px",
+                  color: "#fdb514",
+                  textDecoration: "line-through",
+                  opacity: "0.8"
+                }}
+
+              >
+                2000
+                {/* ₹2000  <span style={{color: "white"}}>75 get OFF</span> */}
+              </span>
+
               <div className="pr-price">₹499</div>
               <p className="pr-plan-desc">
                 Everything a student needs to start applying confidently.
@@ -987,6 +1105,20 @@ const App = () => {
                 <Rocket size={28} />
               </div>
               <h3 className="pr-plan-name">Career Launch Kit</h3>
+
+              <span
+                style={{
+                  textAlign: "center",
+                  fontSize: "30px",
+                  color: "#fdb514",
+                  textDecoration: "line-through",
+                  opacity: "0.8"
+                }}
+              >
+                ₹5000
+              </span>
+
+
               <div className="pr-price">₹999</div>
               <p className="pr-plan-desc">
                 Get personalized career direction and professional presence.
@@ -1031,6 +1163,17 @@ const App = () => {
                 <Star size={28} />
               </div>
               <h3 className="pr-plan-name">Interview Mastery</h3>
+              <span
+                style={{
+                  textAlign: "center",
+                  fontSize: "30px",
+                  color: "#fdb514",
+                  textDecoration: "line-through",
+                  opacity: "0.8"
+                }}
+              >
+                ₹7000
+              </span>
               <div className="pr-price pr-price-gold">₹1999</div>
               <p className="pr-plan-desc">
                 Build confidence with mentorship and mock interviews.
@@ -1076,6 +1219,18 @@ const App = () => {
                 <TrendingUp size={28} />
               </div>
               <h3 className="pr-plan-name">Career Accelerator</h3>
+
+              <span
+                style={{
+                  textAlign: "center",
+                  fontSize: "30px",
+                  color: "#fdb514",
+                  textDecoration: "line-through",
+                  opacity: "0.8"
+                }}
+              >
+                ₹10000
+              </span>
               <div className="pr-price">₹6999</div>
               <p className="pr-plan-desc">
                 Someone is personally invested in your career growth.
